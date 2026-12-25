@@ -28,6 +28,13 @@ const isDarkBackground = () => {
   return r * 0.299 + g * 0.587 + b * 0.114 < 128;
 };
 
+const INDIA_ATTRIBUTION = 'India boundary: <a href="https://github.com/datameet/maps">datameet</a>';
+const INDIA_TIME_ZONES = ['Asia/Kolkata', 'Asia/Calcutta'];
+
+const usesIndianBoundaries = () =>
+  navigator.languages.some((language) => /-IN\b/i.test(language)) ||
+  INDIA_TIME_ZONES.includes(Intl.DateTimeFormat().resolvedOptions().timeZone);
+
 const FIT_OPTIONS: L.FitBoundsOptions = { padding: [60, 60], maxZoom: 14 };
 
 const markerIcon = (thumbnail: string | undefined, selected: boolean) =>
@@ -88,6 +95,16 @@ export default function MapView({
     const instance = L.map(container.current, { zoomControl: false, worldCopyJump: true }).setView([20, 0], 2);
     L.control.zoom({ position: 'bottomright' }).addTo(instance);
     L.tileLayer(TILE_URL, { maxZoom: 19, attribution: ATTRIBUTION }).addTo(instance);
+    if (usesIndianBoundaries()) {
+      void import('../../../assets/maps/india-boundary.json').then(({ default: boundary }) => {
+        if (map.current !== instance) return;
+        L.geoJSON(boundary as GeoJSON.MultiLineString, {
+          attribution: INDIA_ATTRIBUTION,
+          interactive: false,
+          style: { color: '#b04ac0', weight: 2, opacity: 0.9 },
+        }).addTo(instance);
+      });
+    }
     layer.current = L.layerGroup().addTo(instance);
     map.current = instance;
     const touch = () => (touched.current = true);
