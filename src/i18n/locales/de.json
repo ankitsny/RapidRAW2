@@ -1430,7 +1430,8 @@
         "recentlyAdded": "Keine kürzlich hinzugefügten Fotos.",
         "recentlyEdited": "Keine kürzlich bearbeiteten Fotos.",
         "other": "Keine Fotos vorhanden."
-      }
+      },
+      "toggleSelect": "Auswählen"
     },
     "header": {
       "cancel": "Abbrechen",

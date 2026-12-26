@@ -1430,7 +1430,8 @@
         "recentlyAdded": "最近追加された写真はありません。",
         "recentlyEdited": "最近編集した写真はありません。",
         "other": "表示する写真はありません。"
-      }
+      },
+      "toggleSelect": "選択"
     },
     "header": {
       "cancel": "キャンセル",

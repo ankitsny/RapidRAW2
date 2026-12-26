@@ -1430,7 +1430,8 @@
         "recentlyAdded": "Geen onlangs toegevoegde foto's.",
         "recentlyEdited": "Geen onlangs bewerkte foto's.",
         "other": "Geen foto's om te tonen."
-      }
+      },
+      "toggleSelect": "Selecteren"
     },
     "header": {
       "cancel": "Annuleren",

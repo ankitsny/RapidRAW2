@@ -1483,7 +1483,8 @@
         "recentlyAdded": "Nenhuma foto adicionada recentemente.",
         "recentlyEdited": "Nenhuma foto editada recentemente.",
         "other": "Nenhuma foto para mostrar."
-      }
+      },
+      "toggleSelect": "Selecionar"
     },
     "header": {
       "cancel": "Cancelar",

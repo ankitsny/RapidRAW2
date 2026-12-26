@@ -1536,7 +1536,8 @@
         "recentlyAdded": "Žádné nedávno přidané fotky.",
         "recentlyEdited": "Žádné nedávno upravené fotky.",
         "other": "Žádné fotky k zobrazení."
-      }
+      },
+      "toggleSelect": "Vybrat"
     },
     "header": {
       "cancel": "Zrušit",

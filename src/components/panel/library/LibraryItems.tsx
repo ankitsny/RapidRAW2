@@ -92,14 +92,17 @@ const ThumbnailComponent = ({
   const { t } = useTranslation();
   const data = useProcessStore((s) => s.thumbnails[path]);
   const exif = useLibraryStore((s) => s.exifByPath[path]);
+  const hasSelection = useLibraryStore((s) => s.multiSelectedPaths.length > 1);
+  const toggleSelected = () => {
+    const state = useLibraryStore.getState();
+    const newSet = new Set(state.multiSelectedPaths);
+    if (newSet.has(path)) newSet.delete(path);
+    else newSet.add(path);
+    state.setLibrary({ multiSelectedPaths: Array.from(newSet) });
+  };
   const handleClick = (e: React.MouseEvent) => {
     if (selectionModeActive) {
-      const state = useLibraryStore.getState();
-      const newSet = new Set(state.multiSelectedPaths);
-      if (newSet.has(path)) newSet.delete(path);
-      else newSet.add(path);
-      const newArr = Array.from(newSet);
-      state.setLibrary({ multiSelectedPaths: newArr });
+      toggleSelected();
     } else {
       onImageClick(path, e);
     }
@@ -221,26 +224,34 @@ const ThumbnailComponent = ({
       onContextMenu={(e: any) => onContextMenu(e, path)}
       onDoubleClick={() => onImageDoubleClick(path)}
     >
-      {selectionModeActive && (
-        <div
-          className={clsx(
-            'absolute top-2 left-2 z-20 w-6 h-6 rounded-full border-2 flex items-center justify-center pointer-events-none',
-            isSelected ? 'bg-accent border-white' : 'bg-black/40 border-white/60',
-          )}
+      <div
+        className={clsx(
+          'absolute top-2 left-2 z-20 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-opacity',
+          isSelected ? 'bg-accent border-white' : 'bg-black/40 border-white/60',
+          selectionModeActive
+            ? 'pointer-events-none'
+            : clsx('hover:scale-110', !isSelected && !hasSelection && 'opacity-0 group-hover:opacity-100'),
+        )}
+        onClick={(e) => {
+          if (selectionModeActive) return;
+          e.stopPropagation();
+          toggleSelected();
+        }}
+        onDoubleClick={(e) => e.stopPropagation()}
+        data-tooltip={selectionModeActive ? undefined : t('library.grid.toggleSelect')}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={3}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={clsx('w-4 h-4', isSelected ? 'block text-button-text' : 'hidden')}
         >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={3}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={clsx('w-4 h-4', isSelected ? 'block text-button-text' : 'hidden')}
-          >
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-        </div>
-      )}
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
       <div
         className={clsx(
           'relative w-full flex-1 min-h-0 z-0 bg-surface transition-opacity duration-200',

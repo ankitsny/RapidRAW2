@@ -1430,7 +1430,8 @@
         "recentlyAdded": "No recently added photos.",
         "recentlyEdited": "No recently edited photos.",
         "other": "No photos to show."
-      }
+      },
+      "toggleSelect": "Select"
     },
     "header": {
       "cancel": "Cancel",

@@ -1642,7 +1642,8 @@
         "recentlyAdded": "لا توجد صور أُضيفت مؤخرًا.",
         "recentlyEdited": "لا توجد صور عُدِّلت مؤخرًا.",
         "other": "لا توجد صور للعرض."
-      }
+      },
+      "toggleSelect": "تحديد"
     },
     "header": {
       "cancel": "إلغاء",

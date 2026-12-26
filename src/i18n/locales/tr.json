@@ -1430,7 +1430,8 @@
         "recentlyAdded": "Son eklenen fotoğraf yok.",
         "recentlyEdited": "Son düzenlenen fotoğraf yok.",
         "other": "Gösterilecek fotoğraf yok."
-      }
+      },
+      "toggleSelect": "Seç"
     },
     "header": {
       "cancel": "İptal",

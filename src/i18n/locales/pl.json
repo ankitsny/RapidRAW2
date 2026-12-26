@@ -1536,7 +1536,8 @@
         "recentlyAdded": "Brak ostatnio dodanych zdjęć.",
         "recentlyEdited": "Brak ostatnio edytowanych zdjęć.",
         "other": "Brak zdjęć do wyświetlenia."
-      }
+      },
+      "toggleSelect": "Zaznacz"
     },
     "header": {
       "cancel": "Anuluj",

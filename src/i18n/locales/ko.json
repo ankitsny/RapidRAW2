@@ -1430,7 +1430,8 @@
         "recentlyAdded": "최근에 추가된 사진이 없습니다.",
         "recentlyEdited": "최근에 편집한 사진이 없습니다.",
         "other": "표시할 사진이 없습니다."
-      }
+      },
+      "toggleSelect": "선택"
     },
     "header": {
       "cancel": "취소",

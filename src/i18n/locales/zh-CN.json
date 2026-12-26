@@ -1430,7 +1430,8 @@
         "recentlyAdded": "没有最近添加的照片。",
         "recentlyEdited": "没有最近编辑的照片。",
         "other": "没有可显示的照片。"
-      }
+      },
+      "toggleSelect": "选择"
     },
     "header": {
       "cancel": "取消",

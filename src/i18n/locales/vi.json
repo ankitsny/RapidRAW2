@@ -1430,7 +1430,8 @@
         "recentlyAdded": "Không có ảnh mới thêm gần đây.",
         "recentlyEdited": "Không có ảnh mới sửa gần đây.",
         "other": "Không có ảnh để hiển thị."
-      }
+      },
+      "toggleSelect": "Chọn"
     },
     "header": {
       "cancel": "Huỷ",

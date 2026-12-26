@@ -1536,7 +1536,8 @@
         "recentlyAdded": "Nėra neseniai pridėtų nuotraukų.",
         "recentlyEdited": "Nėra neseniai redaguotų nuotraukų.",
         "other": "Nėra rodomų nuotraukų."
-      }
+      },
+      "toggleSelect": "Pasirinkti"
     },
     "header": {
       "cancel": "Atšaukti",

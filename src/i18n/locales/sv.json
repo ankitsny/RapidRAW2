@@ -1430,7 +1430,8 @@
         "recentlyAdded": "Inga nyligen tillagda foton.",
         "recentlyEdited": "Inga nyligen redigerade foton.",
         "other": "Inga foton att visa."
-      }
+      },
+      "toggleSelect": "Markera"
     },
     "header": {
       "cancel": "Avbryt",
